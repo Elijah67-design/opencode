@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#091015" />
+    <meta
+      name="description"
+      content="A browser-based scientific research prototype for exploring astronomical radio data."
+    />
+    <title>Project Heaven Listener — Signal research prototype</title>
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Project Heaven Listener home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="11.5" stroke="currentColor" />
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" />
+            <path d="M2 16h6m16 0h6M16 2v6m0 16v6" stroke="currentColor" />
+            <circle cx="16" cy="16" r="1.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">PROJECT <b>HEAVEN</b><br />LISTENER</span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#explorer">Explorer</a>
+        <a href="#audio-lab">Audio lab</a>
+        <a href="#investigator">Investigator</a>
+        <a href="#evidence">Evidence log</a>
+      </nav>
+      <span class="local-status"><span class="status-dot"></span> LOCAL SESSION</span>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> OPEN SCIENCE / SIGNAL ANALYSIS</div>
+        <div class="intro-grid">
+          <div>
+            <h1>Listen closer.<br /><span>Stay curious.</span></h1>
+            <p class="intro-copy">
+              A research prototype for exploring patterns in radio observations. Inspect the data, question the source,
+              and keep every interpretation grounded in evidence.
+            </p>
+          </div>
+          <aside class="research-note">
+            <span class="note-icon" aria-hidden="true">i</span>
+            <p>This tool does not detect God, divine communication, or speech. Resemblance and unexplained patterns are not proof.</p>
+          </aside>
+        </div>
+        <div class="status-ribbon">
+          <span class="ribbon-tag"><span class="status-dot"></span> DEMONSTRATION MODE</span>
+          <span class="ribbon-copy">No telescope connection · no cloud upload · no external AI</span>
+        </div>
+      </section>
+
+      <section class="section-block" id="explorer">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">01 / OBSERVE</div>
+            <h2>Signal explorer</h2>
+          </div>
+          <span class="section-caption">Frequency × time</span>
+        </div>
+
+        <div class="panel source-panel">
+          <div class="source-row">
+            <div class="source-description">
+              <span class="overline">CURRENT DATASET</span>
+              <strong id="dataset-name">Synthetic drift demonstration</strong>
+              <span id="dataset-source">Generated locally · not a telescope observation</span>
+            </div>
+            <div class="source-actions">
+              <button class="button button-muted" id="load-sample" type="button">↻ <span>Load synthetic sample</span></button>
+              <label class="button button-primary upload-button" for="file-input">↑ <span>Import data</span></label>
+              <input id="file-input" type="file" accept=".json,.csv,application/json,text/csv" />
+            </div>
+          </div>
+          <p class="import-hint">Supported: JSON or plain CSV (time, frequency_hz, value) · up to 5 MB / 20,000 points</p>
+          <p class="error-message" id="import-error" role="alert" hidden></p>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="chart-toolbar">
+            <div class="chart-title">
+              <span class="live-indicator"></span>
+              <span>OBSERVATION SPECTRUM</span>
+              <span class="chart-badge synthetic-badge" id="dataset-badge">SYNTHETIC</span>
+            </div>
+            <label class="toggle-control">
+              <input id="normalize-toggle" type="checkbox" checked />
+              <span class="toggle-track"></span>
+              <span>Normalize display</span>
+            </label>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="spectrum" role="img" aria-label="Frequency versus time signal plot"></canvas>
+          </div>
+          <div class="chart-footer">
+            <span id="point-count">— data points</span>
+            <span class="color-scale"><span>LOW</span><i></i><span>HIGH</span></span>
+            <span id="time-range">—</span>
+          </div>
+          <p class="chart-description" id="chart-description"></p>
+        </div>
+
+        <div class="data-grid">
+          <article class="panel metadata-panel">
+            <div class="panel-heading">
+              <div><span class="overline">DATASET DETAILS</span><h3>What we're looking at</h3></div>
+              <span class="icon-orbit" aria-hidden="true">⌁</span>
+            </div>
+            <dl class="metadata-list">
+              <div><dt>Source</dt><dd id="meta-source">—</dd></div>
+              <div><dt>Instrument / telescope</dt><dd id="meta-instrument">—</dd></div>
+              <div><dt>Frequency coverage</dt><dd id="meta-frequency">—</dd></div>
+              <div><dt>Time coverage</dt><dd id="meta-time">—</dd></div>
+              <div><dt>File details</dt><dd id="meta-file">—</dd></div>
+            </dl>
+            <label class="field-label" for="classification">Working category <span>(human-selected)</span></label>
+            <select id="classification">
+              <option value="synthetic">Synthetic demonstration</option>
+              <option value="astronomical">Astronomical signal (verified)</option>
+              <option value="terrestrial">Terrestrial radio interference</option>
+              <option value="noise">Ordinary noise</option>
+              <option value="unclassified" selected>Unclassified candidate</option>
+            </select>
+            <p class="field-help" id="classification-help">A visual pattern cannot establish a source. Imported data starts unclassified.</p>
+          </article>
+
+          <article class="panel category-panel">
+            <div class="panel-heading">
+              <div><span class="overline">CLASSIFICATION KEY</span><h3>Different sources, different labels</h3></div>
+            </div>
+            <ul class="category-list">
+              <li><span class="category-dot dot-astro"></span>Astronomical signal <small>verified provenance</small></li>
+              <li><span class="category-dot dot-rfi"></span>Terrestrial interference <small>known / likely RFI</small></li>
+              <li><span class="category-dot dot-noise"></span>Ordinary noise <small>noise-like data</small></li>
+              <li><span class="category-dot dot-synthetic"></span>Synthetic demonstration <small>generated example</small></li>
+              <li><span class="category-dot dot-unclassified"></span>Unclassified candidate <small>not yet assessed</small></li>
+            </ul>
+            <div class="privacy-note"><span aria-hidden="true">◉</span> Files stay in this browser session.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="audio-lab">
+        <div class="section-heading">
+          <div><div class="eyebrow">02 / TRANSFORM</div><h2>Audio lab</h2></div>
+          <span class="section-caption">Optional · generated locally</span>
+        </div>
+        <div class="panel audio-panel">
+          <div class="audio-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M4 13h6l8-6v18l-8-6H4z" stroke="currentColor" stroke-linejoin="round" /><path d="M23 12a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" stroke="currentColor" stroke-linecap="round" /></svg>
+          </div>
+          <div class="audio-copy">
+            <span class="overline">SONIFICATION</span>
+            <h3>Turn values into sound</h3>
+            <p>Maps the strongest value at each time step to a simple tone. This is a new audio representation—not recovered sound.</p>
+            <p class="audio-warning">Sonification is not proof that the original radio signal contained speech.</p>
+          </div>
+          <div class="audio-controls">
+            <label for="audio-gain">Output level <span id="gain-value">20%</span></label>
+            <input id="audio-gain" type="range" min="0" max="40" value="20" />
+            <div class="button-row">
+              <button class="button button-primary" id="play-audio" type="button">▶ <span>Play sonification</span></button>
+              <button class="button button-muted" id="stop-audio" type="button" disabled>■ <span>Stop</span></button>
+            </div>
+            <span class="audio-status" id="audio-status" aria-live="polite">Audio starts only when you press play.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="investigator">
+        <div class="section-heading">
+          <div><div class="eyebrow">03 / QUESTION</div><h2>AI investigator</h2></div>
+          <span class="section-caption">Local, deterministic analysis</span>
+        </div>
+        <div class="panel investigator-panel">
+          <div class="investigator-head">
+            <div class="investigator-mark" aria-hidden="true">✳</div>
+            <div><strong>Pattern notes</strong><span>No external AI or model is used.</span></div>
+            <span class="heuristic-label">DATA-BASED SUMMARY</span>
+          </div>
+          <div class="investigator-content" id="investigator-output" aria-live="polite"></div>
+          <div class="investigator-caveat">
+            These are arithmetic descriptions and possible explanations, not source identification. RFI checks, telescope metadata, independent review, and repeat observations are needed for scientific claims.
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="evidence">
+        <div class="section-heading">
+          <div><div class="eyebrow">04 / RECORD</div><h2>Evidence log</h2></div>
+          <span class="section-caption" id="evidence-count">0 records</span>
+        </div>
+        <div class="panel evidence-panel">
+          <div class="evidence-intro">
+            <div><h3>Keep the context with the signal</h3><p>Record the source, processing choices, observations, limitations, and verification status.</p></div>
+            <button class="button button-muted" id="export-evidence" type="button" disabled>↓ <span>Export JSON</span></button>
+          </div>
+          <div class="evidence-form">
+            <label class="field-label" for="observations">Your observation notes <span>(optional)</span></label>
+            <textarea id="observations" rows="3" placeholder="Describe what you see without guessing at its source."></textarea>
+            <label class="field-label" for="verification">Verification status</label>
+            <select id="verification">
+              <option value="not-verified" selected>Not verified</option>
+              <option value="source-checked">Source details checked by me</option>
+              <option value="independently-reviewed">Independently reviewed</option>
+            </select>
+            <p class="field-help">This records your status; it does not certify the data or review.</p>
+          </div>
+          <div class="evidence-actions">
+            <button class="button button-primary" id="record-evidence" type="button">＋ <span>Record observation</span></button>
+            <span class="local-only-note">Stored only until this page is closed. Export to keep a copy.</span>
+          </div>
+          <ol class="evidence-list" id="evidence-list"></ol>
+        </div>
+      </section>
+
+      <section class="section-block archive-section" id="archive">
+        <div class="eyebrow">NEXT STEP / REAL DATA</div>
+        <h2>Bring your own verified sample.</h2>
+        <p>
+          No live telescope feed is connected. For a real observation, obtain a small file from the
+          <a href="https://seti.berkeley.edu/opendata/" target="_blank" rel="noreferrer">Breakthrough Listen Open Data archive</a>,
+          keep its archive URL and observation metadata, and convert it to the CSV or JSON format described in the
+          <a href="./README.md">setup and data guide</a>. Import it here; it will remain an unclassified candidate until independently checked.
+        </p>
+        <div class="archive-steps">
+          <span><b>01</b> Pick a public observation</span>
+          <span><b>02</b> Preserve its provenance</span>
+          <span><b>03</b> Convert a small slice</span>
+          <span><b>04</b> Review and log limits</span>
+        </div>
+        <p class="archive-caution">An imported archive file is not automatically verified by this app. Confirm the source and reduction details separately.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand brand-small" href="#top">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11.5" stroke="currentColor" /><circle cx="16" cy="16" r="5.5" stroke="currentColor" /><circle cx="16" cy="16" r="1.5" fill="currentColor" /></svg></span>
+        <span class="brand-name">PROJECT <b>HEAVEN</b> LISTENER</span>
+      </a>
+      <span>Scientific research prototype · No claims of divine communication</span>
+    </footer>
+    <script src="./app.js"></script>
+  </body>
+</html>
